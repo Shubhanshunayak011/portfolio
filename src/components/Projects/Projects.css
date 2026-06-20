@@ -1,0 +1,320 @@
+.projects-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.projects-section::before,
+.projects-section::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(80px);
+  opacity: 0.14;
+}
+
+.projects-section::before {
+  width: 220px;
+  height: 220px;
+  top: 40px;
+  left: -80px;
+  background: var(--maroon);
+}
+
+.projects-section::after {
+  width: 260px;
+  height: 260px;
+  bottom: 20px;
+  right: -100px;
+  background: var(--maroon-light);
+}
+
+.projects__header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 52px;
+  position: relative;
+  z-index: 1;
+}
+
+.projects__header .section-text {
+  margin: 0 auto;
+}
+
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Card compact + premium */
+.project__card {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  border: 1px solid rgba(128, 0, 32, 0.08);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96),
+    rgba(248, 244, 245, 0.98)
+  );
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+  height: 100%;
+}
+
+.project__card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--maroon), var(--maroon-light));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+  z-index: 4;
+}
+
+.project__card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(128, 0, 32, 0.12);
+  border-color: rgba(128, 0, 32, 0.16);
+}
+
+.project__card:hover::before {
+  transform: scaleX(1);
+}
+
+/* Image wrap - height chhoti ki */
+.project__image-wrap {
+  position: relative;
+  height: 155px;
+  overflow: hidden;
+  background: #f5ecef;
+  border-radius: 22px 22px 0 0;
+}
+
+/* Floating image animation */
+@keyframes projectImageFloat {
+  0%,
+  100% {
+    transform: scale(1.03) translateY(0);
+  }
+  50% {
+    transform: scale(1.07) translateY(-6px);
+  }
+}
+
+/* Shine effect */
+@keyframes projectImageShine {
+  0% {
+    left: -120%;
+  }
+  45%,
+  100% {
+    left: 160%;
+  }
+}
+
+.project__image-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  animation: projectImageShine 5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.project__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease, filter 0.6s ease;
+  animation: projectImageFloat 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.project__card:hover .project__image {
+  animation: none;
+  transform: scale(1.1);
+  filter: saturate(1.05);
+}
+
+.project__image--placeholder {
+  background: linear-gradient(
+      135deg,
+      rgba(128, 0, 32, 0.12),
+      rgba(128, 0, 32, 0.04)
+    ),
+    linear-gradient(135deg, #f8f1f3, #ffffff);
+}
+
+.project__image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(20, 20, 20, 0.42),
+    rgba(20, 20, 20, 0.06)
+  );
+  z-index: 2;
+  opacity: 0.88;
+  transition: opacity 0.4s ease;
+}
+
+.project__card:hover .project__image-overlay {
+  opacity: 1;
+}
+
+.project__status {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(128, 0, 32, 0.12);
+  color: var(--maroon);
+  font-size: 0.75rem;
+  font-weight: 700;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.project__index {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(128, 0, 32, 0.1);
+  color: var(--text-dark);
+  font-weight: 800;
+  font-size: 0.9rem;
+  font-family: "Playfair Display", serif;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.project__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+}
+
+.project__content h3 {
+  font-size: 1.15rem;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.project__content > p {
+  color: var(--text-muted);
+  line-height: 1.7;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.project__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  margin-bottom: 18px;
+}
+
+.project__stack span {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  color: var(--text-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.project__stack span:hover {
+  border-color: var(--maroon);
+  color: var(--maroon);
+  background: var(--maroon-bg);
+  transform: translateY(-2px);
+}
+
+.project__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.project__btn {
+  padding: 9px 16px;
+  font-size: 0.82rem;
+  border-radius: 999px;
+}
+
+@media (max-width: 1100px) {
+  .projects__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .project__image-wrap {
+    height: 170px;
+  }
+}
+
+@media (max-width: 768px) {
+  .projects__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project__image-wrap {
+    height: 190px;
+  }
+
+  .project__content {
+    padding: 18px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .project__image,
+  .project__image-wrap::after {
+    animation: none;
+  }
+
+  .project__card,
+  .project__image,
+  .project__image-overlay,
+  .project__stack span {
+    transition: none;
+  }
+}
